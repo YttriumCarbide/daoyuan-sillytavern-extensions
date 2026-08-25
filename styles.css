@@ -296,6 +296,124 @@ h1 em { color: var(--jade-light); font-style: normal; }
 .empty-state { padding: 70px 20px; text-align: center; color: #7d8b82; }
 .empty-state span { display: grid; place-items: center; width: 70px; height: 70px; margin: 0 auto 15px; border: 1px solid var(--line); border-radius: 50%; font-family: var(--serif); font-size: 28px; }
 
+/* 配置驱动卡片与多图展示 */
+.catalog-loading,
+.config-error {
+  grid-column: 1 / -1;
+  padding: 70px 28px;
+  color: #87948c;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  text-align: center;
+}
+.config-error strong { display: block; margin-bottom: 10px; color: #e2b6ac; font-family: var(--serif); font-size: 22px; }
+.config-error p { margin-bottom: 4px; }
+
+.card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 24px;
+  overflow: hidden;
+  background: #13251f;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  outline: none;
+  isolation: isolate;
+}
+.card-media:focus-visible { box-shadow: 0 0 0 3px rgba(98, 168, 141, 0.22); }
+.media-placeholder { display: grid; place-items: center; }
+.media-placeholder::before,
+.media-placeholder::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+.media-placeholder::before { width: 58%; aspect-ratio: 1; border: 1px solid rgba(255, 255, 255, 0.09); }
+.media-placeholder::after { width: 36%; aspect-ratio: 1; background: rgba(255, 255, 255, 0.035); filter: blur(8px); }
+.media-symbol { position: relative; z-index: 1; font-family: var(--serif); font-size: clamp(55px, 8vw, 82px); line-height: 1; text-shadow: 0 12px 42px rgba(0, 0, 0, 0.28); }
+.media-hint { position: absolute; right: 14px; bottom: 12px; z-index: 1; color: rgba(235, 239, 230, 0.36); font-size: 9px; letter-spacing: 0.12em; }
+.theme-jade { color: #c3d8ca; background: radial-gradient(circle at 40% 35%, #426f5d, #18342a 72%); }
+.theme-mist { color: #d8d8ca; background: radial-gradient(circle at 40% 35%, #536f70, #1a3031 72%); }
+.theme-rose { color: #e9c9c0; background: radial-gradient(circle at 40% 35%, #844f58, #3c2028 72%); }
+.theme-amber { color: #ddc4ab; background: radial-gradient(circle at 40% 35%, #79513b, #352319 72%); }
+.theme-violet { color: #d8cbe8; background: radial-gradient(circle at 40% 35%, #635079, #2d2339 72%); }
+.theme-ink { color: #cbd1cf; background: radial-gradient(circle at 40% 35%, #3d4b49, #1b2524 72%); }
+
+.gallery-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transform: translate3d(0, 0, 0);
+  transition: transform 520ms cubic-bezier(0.22, 0.76, 0.24, 1);
+  will-change: transform;
+}
+.gallery-slide {
+  position: relative;
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+.gallery-slide::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 32%;
+  background: linear-gradient(transparent, rgba(5, 11, 9, 0.56));
+  pointer-events: none;
+}
+.gallery-slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.015); transition: transform 700ms cubic-bezier(0.22, 0.76, 0.24, 1); }
+.gallery-slide.current img { transform: scale(1); }
+.gallery-slide.broken { display: grid; place-items: center; background: rgba(20, 40, 34, 0.96); }
+.gallery-slide.broken img { display: none; }
+.gallery-slide.broken::after { content: attr(data-fallback); inset: auto; height: auto; background: none; color: rgba(235, 239, 230, 0.72); font-family: var(--serif); font-size: 70px; }
+
+.gallery-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0 0 3px;
+  color: #f3eee2;
+  background: rgba(6, 14, 11, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  backdrop-filter: blur(9px);
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  font-size: 25px;
+  line-height: 1;
+  opacity: 0;
+  transform: translateY(-50%);
+  transition: opacity 180ms ease, background 180ms ease, transform 180ms ease;
+}
+.gallery-prev { left: 12px; }
+.gallery-next { right: 12px; }
+.gallery:hover .gallery-arrow,
+.gallery:focus-within .gallery-arrow { opacity: 1; }
+.gallery-arrow:hover { background: rgba(15, 31, 25, 0.82); }
+.gallery-arrow:focus-visible { opacity: 1; outline: 2px solid var(--jade-light); outline-offset: 2px; }
+.gallery-dots { position: absolute; bottom: 15px; left: 50%; z-index: 3; display: flex; gap: 6px; transform: translateX(-50%); }
+.gallery-dot { width: 6px; height: 6px; padding: 0; background: rgba(255, 255, 255, 0.42); border: 0; border-radius: 999px; cursor: pointer; transition: width 220ms ease, background 220ms ease; }
+.gallery-dot.active { width: 19px; background: #f1e7d3; }
+.gallery-dot:focus-visible { outline: 2px solid var(--jade-light); outline-offset: 3px; }
+.gallery-count { position: absolute; right: 13px; bottom: 11px; z-index: 3; padding: 3px 7px; color: rgba(255, 255, 255, 0.75); background: rgba(4, 10, 8, 0.42); border-radius: 999px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 9px; backdrop-filter: blur(6px); }
+
+.card-overline { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 7px; }
+.card-overline .card-number { margin: 0; }
+.card-overline .version { color: #829087; }
+.card-content > p:not(.card-number) { min-height: 54px; margin-bottom: 15px; color: #96a299; font-size: 13px; }
+.card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 22px; }
+.soft-tag { padding: 4px 9px; color: #78867d; background: rgba(255, 255, 255, 0.025); border: 1px solid var(--line); border-radius: 999px; font-size: 9px; letter-spacing: 0.06em; }
+.other-icon { color: #c9c7dc; background: rgba(138, 135, 180, 0.12); }
+.no-files { margin: 0; padding: 18px; color: #758179; background: rgba(255, 255, 255, 0.02); border: 1px dashed var(--line); border-radius: 12px; font-size: 12px; text-align: center; }
+
 .guide { position: relative; }
 .guide::before { content: ""; position: absolute; top: 14%; right: -20%; z-index: -1; width: 50%; height: 60%; background: rgba(68, 121, 98, 0.05); filter: blur(90px); }
 .guide-layout { display: grid; grid-template-columns: 1.15fr 0.65fr; gap: 28px; }

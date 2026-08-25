@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1412" />
+    <title>道渊扩展集 · 可视化配置工具</title>
+    <link rel="stylesheet" href="./config-tool.css" />
+    <script src="./extensions-config.js" defer></script>
+    <script src="./config-tool.js" defer></script>
+  </head>
+  <body>
+    <header class="tool-header">
+      <div>
+        <p class="eyebrow">NO-CODE CATALOG EDITOR</p>
+        <h1>扩展配置工具</h1>
+        <p>填写表单即可维护扩展，无需接触代码。</p>
+      </div>
+      <a class="ghost-button" href="./index.html" target="_blank" rel="noopener">打开网站 ↗</a>
+    </header>
+
+    <main>
+      <section class="notice" aria-labelledby="workflow-title">
+        <div><span>1</span><p><strong id="workflow-title">填写配置</strong><small>添加、修改或排列扩展</small></p></div>
+        <i aria-hidden="true">→</i>
+        <div><span>2</span><p><strong>下载配置</strong><small>生成新的配置文件</small></p></div>
+        <i aria-hidden="true">→</i>
+        <div><span>3</span><p><strong>上传替换</strong><small>在 GitHub 覆盖同名文件</small></p></div>
+      </section>
+
+      <details class="site-settings">
+        <summary>
+          <span><strong>网站文字设置</strong><small>修改网站名称、首页大标题和关于说明</small></span>
+          <span aria-hidden="true">＋</span>
+        </summary>
+        <div class="settings-grid" id="site-settings-form">
+          <label>网站名称<input name="title" type="text" /></label>
+          <label>网站副标题<input name="subtitle" type="text" /></label>
+          <label>英文眉题<input name="eyebrow" type="text" /></label>
+          <label>默认作者<input name="defaultAuthor" type="text" /></label>
+          <label>首页标题（第一行）<input name="headline" type="text" /></label>
+          <label>首页标题（高亮行）<input name="highlight" type="text" /></label>
+          <label class="wide">首页简介<textarea name="intro" rows="3"></textarea></label>
+          <label>首页短句<input name="slogan" type="text" /></label>
+          <label>关于区标题<textarea name="aboutTitle" rows="2" placeholder="需要换行时直接按回车"></textarea></label>
+          <label class="wide">关于说明第一段<textarea name="about0" rows="3"></textarea></label>
+          <label class="wide">关于说明第二段<textarea name="about1" rows="3"></textarea></label>
+        </div>
+      </details>
+
+      <section class="extension-manager" aria-labelledby="manager-title">
+        <div class="manager-heading">
+          <div>
+            <p class="section-label">EXTENSIONS</p>
+            <h2 id="manager-title">扩展列表 <span id="extension-total">0</span></h2>
+          </div>
+          <button class="primary-button" id="add-extension" type="button">＋ 添加扩展</button>
+        </div>
+
+        <div class="extension-list" id="extension-list"></div>
+      </section>
+
+      <section class="export-panel">
+        <div>
+          <h2>配置完成了吗？</h2>
+          <p>下载后会得到 <code>extensions-config.js</code>，将它上传到 GitHub 仓库根目录并选择覆盖原文件。</p>
+        </div>
+        <div class="export-actions">
+          <button class="ghost-button" id="reset-config" type="button">撤销本次修改</button>
+          <button class="primary-button" id="download-config" type="button">下载配置文件</button>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="extension-dialog" aria-labelledby="dialog-title">
+      <form id="extension-form" method="dialog">
+        <div class="dialog-heading">
+          <div><p class="section-label">EXTENSION EDITOR</p><h2 id="dialog-title">添加扩展</h2></div>
+          <button class="icon-button" id="close-dialog" type="button" aria-label="关闭">×</button>
+        </div>
+
+        <div class="form-grid">
+          <label>扩展名称 <b>*</b><input name="name" type="text" required placeholder="例如：长安扩展" /></label>
+          <label>版本号<input name="version" type="text" placeholder="例如：1.0" /></label>
+          <label>作者<input name="author" type="text" placeholder="留空使用默认作者" /></label>
+          <label>分类<input name="category" type="text" placeholder="例如：地域、门派、剧情" /></label>
+          <label>封面文字<input name="symbol" type="text" maxlength="1" placeholder="例如：长" /></label>
+          <label>无图配色
+            <select name="theme">
+              <option value="jade">青绿色</option>
+              <option value="mist">雾蓝色</option>
+              <option value="rose">胭脂色</option>
+              <option value="amber">琥珀色</option>
+              <option value="violet">紫藤色</option>
+              <option value="ink">墨灰色</option>
+            </select>
+          </label>
+          <label class="wide">扩展简介 <b>*</b><textarea name="description" rows="4" required placeholder="介绍扩展的内容和特色，可以自由填写。"></textarea></label>
+          <label class="wide">搜索标签<input name="tags" type="text" placeholder="多个标签用逗号分开，例如：修仙, 地点, 冒险" /><small>标签会显示在卡片上，也可以被搜索。</small></label>
+          <label class="wide">展示图片 URL<textarea name="images" rows="5" placeholder="每行粘贴一个图片 URL，可添加任意张数。&#10;例如：https://example.com/image-1.webp"></textarea><small>支持 https:// 图片直链，也支持仓库内相对路径，例如 ./images/luoyang-1.webp。</small></label>
+        </div>
+
+        <div class="file-editor">
+          <div class="subheading"><div><h3>下载文件</h3><p>世界书、脚本或其他文件均可，数量不限。</p></div><button class="small-button" id="add-file" type="button">＋ 添加文件</button></div>
+          <div id="file-rows"></div>
+        </div>
+
+        <div class="dialog-actions">
+          <button class="ghost-button" id="cancel-edit" type="button">取消</button>
+          <button class="primary-button" type="submit">保存扩展</button>
+        </div>
+      </form>
+    </dialog>
+
+    <template id="file-row-template">
+      <div class="file-row">
+        <label>文件类型
+          <select data-field="type">
+            <option value="worldbook">世界书</option>
+            <option value="script">助手脚本</option>
+            <option value="other">其他文件</option>
+          </select>
+        </label>
+        <label>按钮文字<input data-field="label" type="text" placeholder="例如：下载世界书" /></label>
+        <label class="file-url">下载地址 <b>*</b><input data-field="url" type="text" placeholder="例如：./长安扩展/长安世界书.json" /></label>
+        <label class="file-note">文件说明<input data-field="note" type="text" placeholder="例如：长安世界书.json · 约 80 KB" /></label>
+        <button class="remove-file" type="button" aria-label="删除这个文件">删除</button>
+      </div>
+    </template>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

@@ -16,6 +16,7 @@
     <meta property="og:type" content="website" />
     <title>道渊 · 酒馆扩展集</title>
     <link rel="stylesheet" href="./styles.css" />
+    <script src="./extensions-config.js" defer></script>
     <script src="./app.js" defer></script>
   </head>
   <body>
@@ -42,9 +43,9 @@
     <main id="top">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow"><span></span> SILLYTAVERN FAN COLLECTION</p>
-          <h1 id="hero-title">一卷世界，<br /><em>数段新章。</em></h1>
-          <p class="hero-lead">
+          <p class="eyebrow"><span></span> <b id="site-eyebrow">SILLYTAVERN FAN COLLECTION</b></p>
+          <h1 id="hero-title"><span id="site-headline">一卷世界，</span><br /><em id="site-highlight">数段新章。</em></h1>
+          <p class="hero-lead" id="site-intro">
             为酒馆玩家整理的东方幻想二创扩展集。无需解压，选择需要的世界书与助手脚本，下载后直接导入。
           </p>
           <div class="hero-actions">
@@ -56,10 +57,10 @@
         <aside class="hero-panel" aria-label="合集概览">
           <span class="panel-kicker">COLLECTION · 2026</span>
           <div class="panel-mark" aria-hidden="true">渊</div>
-          <p>山河有界，故事无疆</p>
+          <p id="site-slogan">山河有界，故事无疆</p>
           <dl class="stats">
-            <div><dt>4</dt><dd>扩展</dd></div>
-            <div><dt>8</dt><dd>文件</dd></div>
+            <div><dt id="extension-count">4</dt><dd>扩展</dd></div>
+            <div><dt id="file-count">8</dt><dd>文件</dd></div>
             <div><dt>JSON</dt><dd>即下即用</dd></div>
           </dl>
         </aside>
@@ -80,126 +81,13 @@
             <span class="sr-only">搜索扩展</span>
             <input id="extension-search" type="search" placeholder="搜索名称、题材或功能…" autocomplete="off" />
           </label>
-          <div class="filter-list" role="group" aria-label="按题材筛选">
+          <div class="filter-list" id="filter-list" role="group" aria-label="按题材筛选">
             <button class="filter active" type="button" data-filter="all" aria-pressed="true">全部</button>
-            <button class="filter" type="button" data-filter="地域" aria-pressed="false">地域</button>
-            <button class="filter" type="button" data-filter="门派" aria-pressed="false">门派</button>
-            <button class="filter" type="button" data-filter="剧情" aria-pressed="false">剧情</button>
           </div>
         </div>
 
-        <div class="extension-grid" id="extension-grid">
-          <article class="extension-card reveal" data-category="地域" data-search="洛阳 地域 地点 城市 控制 助手">
-            <div class="card-top">
-              <span class="card-glyph glyph-luoyang" aria-hidden="true">洛</span>
-              <div class="card-meta">
-                <span class="tag">地域扩展</span>
-                <span class="version">v1.01</span>
-              </div>
-            </div>
-            <div class="card-content">
-              <p class="card-number">EXTENSION · 01</p>
-              <h3>洛阳扩展</h3>
-              <p>铺开洛阳城的地点与场景设定，搭配地点控制助手，让角色在城中探索时更连贯、更有层次。</p>
-            </div>
-            <div class="file-list" aria-label="洛阳扩展下载">
-              <a class="file-download" href="./洛阳扩展/洛阳扩展.json" download>
-                <span class="file-icon book-icon" aria-hidden="true">书</span>
-                <span><strong>下载世界书</strong><small>洛阳扩展.json · 约 73 KB</small></span>
-                <span class="download-arrow" aria-hidden="true">↓</span>
-              </a>
-              <a class="file-download" href="./洛阳扩展/洛阳地点控制助手.json" download>
-                <span class="file-icon script-icon" aria-hidden="true">令</span>
-                <span><strong>下载助手脚本</strong><small>洛阳地点控制助手.json · 约 3 KB</small></span>
-                <span class="download-arrow" aria-hidden="true">↓</span>
-              </a>
-            </div>
-            <footer class="card-footer"><span>作者 · 图灵机的柏拉图</span><span>2 个文件</span></footer>
-          </article>
-
-          <article class="extension-card reveal" data-category="门派" data-search="蜀山 门派 修仙 地点 控制 助手">
-            <div class="card-top">
-              <span class="card-glyph glyph-shushan" aria-hidden="true">蜀</span>
-              <div class="card-meta">
-                <span class="tag">门派扩展</span>
-                <span class="version">v2.0</span>
-              </div>
-            </div>
-            <div class="card-content">
-              <p class="card-number">EXTENSION · 02</p>
-              <h3>蜀山扩展</h3>
-              <p>补充蜀山相关的门派、场景与冒险资料，并通过配套助手增强游玩时的状态与流程控制。</p>
-            </div>
-            <div class="file-list" aria-label="蜀山扩展下载">
-              <a class="file-download" href="./蜀山扩展/蜀山扩展2.0.json" download>
-                <span class="file-icon book-icon" aria-hidden="true">书</span>
-                <span><strong>下载世界书</strong><small>蜀山扩展2.0.json · 约 123 KB</small></span>
-                <span class="download-arrow" aria-hidden="true">↓</span>
-              </a>
-              <a class="file-download" href="./蜀山扩展/酒馆助手脚本-蜀山扩展助手1.1.json" download>
-                <span class="file-icon script-icon" aria-hidden="true">令</span>
-                <span><strong>下载助手脚本</strong><small>蜀山扩展助手1.1.json · 约 9 KB</small></span>
-                <span class="download-arrow" aria-hidden="true">↓</span>
-              </a>
-            </div>
-            <footer class="card-footer"><span>作者 · 图灵机的柏拉图</span><span>2 个文件</span></footer>
-          </article>
-
-          <article class="extension-card reveal" data-category="门派" data-search="合欢宗 百花谷 门派 地点 控制 助手">
-            <div class="card-top">
-              <span class="card-glyph glyph-hehuan" aria-hidden="true">欢</span>
-              <div class="card-meta">
-                <span class="tag">门派扩展</span>
-                <span class="version">v1.0</span>
-              </div>
-            </div>
-            <div class="card-content">
-              <p class="card-number">EXTENSION · 03</p>
-              <h3>合欢宗扩展</h3>
-              <p>围绕合欢宗与百花谷补充门派资料和地点体验，配套地点控制助手用于推进对应场景。</p>
-            </div>
-            <div class="file-list" aria-label="合欢宗扩展下载">
-              <a class="file-download" href="./合欢宗扩展/合欢宗扩展.json" download>
-                <span class="file-icon book-icon" aria-hidden="true">书</span>
-                <span><strong>下载世界书</strong><small>合欢宗扩展.json · 约 107 KB</small></span>
-                <span class="download-arrow" aria-hidden="true">↓</span>
-              </a>
-              <a class="file-download" href="./合欢宗扩展/酒馆助手脚本-百花谷地点控制助手.json" download>
-                <span class="file-icon script-icon" aria-hidden="true">令</span>
-                <span><strong>下载助手脚本</strong><small>百花谷地点控制助手.json · 约 5 KB</small></span>
-                <span class="download-arrow" aria-hidden="true">↓</span>
-              </a>
-            </div>
-            <footer class="card-footer"><span>作者 · 图灵机的柏拉图</span><span>2 个文件</span></footer>
-          </article>
-
-          <article class="extension-card reveal" data-category="剧情" data-search="万年仇怨 剧情 境界 修仙 控制 助手">
-            <div class="card-top">
-              <span class="card-glyph glyph-grudge" aria-hidden="true">仇</span>
-              <div class="card-meta">
-                <span class="tag">剧情扩展</span>
-                <span class="version">v1.0</span>
-              </div>
-            </div>
-            <div class="card-content">
-              <p class="card-number">EXTENSION · 04</p>
-              <h3>万年仇怨</h3>
-              <p>以跨越万年的恩怨为核心补充背景与境界资料，配套境界控制助手帮助维持修行进度。</p>
-            </div>
-            <div class="file-list" aria-label="万年仇怨下载">
-              <a class="file-download" href="./万年仇怨/万年仇怨.json" download>
-                <span class="file-icon book-icon" aria-hidden="true">书</span>
-                <span><strong>下载世界书</strong><small>万年仇怨.json · 约 121 KB</small></span>
-                <span class="download-arrow" aria-hidden="true">↓</span>
-              </a>
-              <a class="file-download" href="./万年仇怨/万年仇怨境界控制助手.json" download>
-                <span class="file-icon script-icon" aria-hidden="true">令</span>
-                <span><strong>下载助手脚本</strong><small>万年仇怨境界控制助手.json · 约 6 KB</small></span>
-                <span class="download-arrow" aria-hidden="true">↓</span>
-              </a>
-            </div>
-            <footer class="card-footer"><span>作者 · 图灵机的柏拉图</span><span>2 个文件</span></footer>
-          </article>
+        <div class="extension-grid" id="extension-grid" aria-live="polite">
+          <div class="catalog-loading">正在读取扩展配置…</div>
         </div>
 
         <div class="empty-state" id="empty-state" hidden>
@@ -252,8 +140,8 @@
             <h2 id="about-title">写给同样喜欢<br />扩写世界的人</h2>
           </div>
           <div class="about-copy">
-            <p>本页收录的内容是面向酒馆玩家的非官方二创扩展，由<strong>图灵机的柏拉图</strong>整理与制作。</p>
-            <p>如在使用中遇到兼容、导入或内容问题，请前往本项目的 GitHub 仓库反馈。请尊重相关原作与创作者权益，勿将本合集用于商业用途。</p>
+            <p id="about-paragraph-one">本页收录的内容是面向酒馆玩家的非官方二创扩展，由<strong>图灵机的柏拉图</strong>整理与制作。</p>
+            <p id="about-paragraph-two">如在使用中遇到兼容、导入或内容问题，请前往本项目的 GitHub 仓库反馈。请尊重相关原作与创作者权益，勿将本合集用于商业用途。</p>
           </div>
         </div>
       </section>
@@ -261,7 +149,7 @@
 
     <footer class="site-footer">
       <div class="footer-brand"><span class="brand-seal" aria-hidden="true">道</span><strong>道渊 · 酒馆扩展集</strong></div>
-      <p>作者 · 图灵机的柏拉图</p>
+      <p>作者 · <span id="footer-author">图灵机的柏拉图</span></p>
       <p>© <span id="current-year">2026</span> Fan-made collection</p>
     </footer>
   </body>
